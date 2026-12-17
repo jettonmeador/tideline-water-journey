@@ -1,0 +1,12 @@
+{
+  "name": "tideline-water-journey",
+  "version": "1.0.0",
+  "private": true,
+  "description": "The journey of a water droplet: a grade 6 water cycle scroll story",
+  "scripts": {
+    "check": "node scripts/check.cjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.49.0"
+  }
+}

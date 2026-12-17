@@ -1,0 +1,236 @@
+/* =====================================================================
+   The journey of a water droplet · page styles
+   Requires tokens.css and components.css. Tokens only: no raw colors.
+   Scroll story pattern from the brand guide: a sticky scene with text
+   cards scrolling past, one card per --tl-story-gap.
+   ===================================================================== */
+
+/* ---------- Young readers: 18px minimum body text ---------- */
+.lesson { font-size: var(--tl-text-reading); }
+.lesson .tl-option,
+.lesson .tl-option__status,
+.lesson .tl-quiz__feedback,
+.lesson .tl-btn { font-size: var(--tl-text-reading); }
+.lesson .tl-quiz__question { font-size: var(--tl-text-lg); }
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: var(--tl-space-4);
+  top: var(--tl-space-2);
+  z-index: 20;
+  padding: var(--tl-space-3) var(--tl-space-4);
+  background: var(--tl-action);
+  color: var(--tl-text-on-brand);
+  font-weight: var(--tl-weight-medium);
+  border-radius: var(--tl-radius-sm);
+  transform: translateY(-200%);
+}
+.skip-link:focus { transform: none; }
+
+/* ---------- Intro ---------- */
+.intro {
+  max-width: var(--tl-width-content);
+  margin: 0 auto;
+  padding: var(--tl-space-8) var(--tl-space-5) var(--tl-space-7);
+}
+.intro .tl-h1 { max-width: 14em; margin-top: var(--tl-space-3); }
+.intro__how { max-width: var(--tl-measure); margin: 0; }
+
+/* ---------- Scroll story ---------- */
+.story {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); /* scene about 60%, text about 40% */
+  border-top: var(--tl-border-hairline) solid var(--tl-border);
+  border-bottom: var(--tl-border-hairline) solid var(--tl-border);
+}
+
+.story__scene {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  background: var(--tl-color-teal-tint);
+}
+.scene {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transition: opacity var(--tl-duration-fade) var(--tl-ease);
+}
+.scene.is-swapping { opacity: 0; }
+
+/* Camera and droplet moves. --tl-duration-scene is 0ms under reduced motion,
+   so the scene holds still and story.js swaps it with a fade instead. */
+.camera, .droplet {
+  transform-origin: 0 0;
+  transition: transform var(--tl-duration-scene) var(--tl-ease);
+}
+
+/* Parts of a scene that belong to one stage fade in when that stage arrives */
+.scene-part {
+  opacity: 0;
+  transition: opacity var(--tl-duration-fade) var(--tl-ease);
+}
+.scene-part.is-on { opacity: 1; }
+
+.scene-caption {
+  position: absolute;
+  left: var(--tl-space-5);
+  right: var(--tl-space-5);
+  bottom: var(--tl-space-5);
+  max-width: var(--tl-measure);
+  margin: 0;
+  padding: var(--tl-space-3) var(--tl-space-4);
+  background: var(--tl-bg-raised);
+  border: var(--tl-border-hairline) solid var(--tl-border);
+  border-radius: var(--tl-radius-sm);
+  font-size: var(--tl-text-reading);
+  line-height: var(--tl-leading-snug);
+  color: var(--tl-text);
+}
+
+/* Stage buttons */
+.stage-nav {
+  position: absolute;
+  top: var(--tl-space-4);
+  left: var(--tl-space-4);
+  right: var(--tl-space-4);
+  z-index: 2;
+}
+.stage-nav ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--tl-space-1);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.stage-nav a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--tl-radius-round);
+  border: var(--tl-border-hairline) solid var(--tl-border-control);
+  background: var(--tl-bg-raised);
+  color: var(--tl-text);
+  font-weight: var(--tl-weight-semibold);
+  font-size: var(--tl-text-reading);
+  text-decoration: none;
+  transition: background-color var(--tl-duration-base) var(--tl-ease), color var(--tl-duration-base) var(--tl-ease);
+}
+.stage-nav a:hover { border-color: var(--tl-text); }
+.stage-nav a[aria-current="step"] {
+  background: var(--tl-action);
+  border-color: var(--tl-action);
+  color: var(--tl-text-on-brand);
+  box-shadow: inset 0 calc(-1 * var(--tl-border-accent)) 0 var(--tl-accent);
+}
+.stage-nav a:focus-visible { outline: var(--tl-focus-width) solid var(--tl-focus); outline-offset: var(--tl-border-thick); }
+
+/* Text cards */
+.story__steps { padding: calc(var(--tl-story-gap) / 2) var(--tl-space-6) var(--tl-story-gap); }
+.story-step { padding: calc(var(--tl-story-gap) / 2) 0; }
+.story-step:focus { outline: none; }
+.story-step:focus-visible .step-card { outline: var(--tl-focus-width) solid var(--tl-focus); outline-offset: var(--tl-focus-offset); }
+.step-card { max-width: 30rem; }
+.step-card .tl-card__title { font-size: var(--tl-text-xl); font-weight: var(--tl-weight-regular); }
+.step-card p { margin: 0; line-height: var(--tl-leading-normal); }
+.term {
+  font-weight: var(--tl-weight-semibold);
+  text-decoration: underline;
+  text-decoration-color: var(--tl-accent);
+  text-decoration-thickness: var(--tl-border-accent);
+  text-underline-offset: var(--tl-space-1);
+}
+
+/* ---------- Looping motion, only when motion is welcome ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .wisp { animation: rise 3.2s var(--tl-ease) infinite; }
+  .wisp--2 { animation-delay: -1.1s; }
+  .wisp--3 { animation-delay: -2.1s; }
+  .bead { animation: gather 2.8s var(--tl-ease) infinite; }
+  .drop-line { animation: fall 1.4s linear infinite; }
+  .drop-line--2 { animation-delay: -0.5s; }
+  .drop-line--3 { animation-delay: -0.95s; }
+  .river-flow { animation: flow 2.4s linear infinite; }
+  .seep { animation: seep 3s var(--tl-ease) infinite; }
+  .seep--2 { animation-delay: -1s; }
+  .seep--3 { animation-delay: -2s; }
+  .ring { transform-box: fill-box; transform-origin: center; animation: ripple 3.6s var(--tl-ease) infinite; }
+  .waves { animation: drift 9s ease-in-out infinite alternate; }
+  html { scroll-behavior: smooth; }
+}
+@keyframes rise { from { transform: translateY(30px); opacity: 0; } 40% { opacity: 1; } to { transform: translateY(-70px); opacity: 0; } }
+@keyframes gather { from { transform: translate(var(--dx), var(--dy)); opacity: 0; } 30% { opacity: 1; } 80%, to { transform: translate(0, 0); opacity: 0; } }
+@keyframes fall { from { transform: translate(14px, -40px); opacity: 0; } 20% { opacity: 1; } to { transform: translate(-14px, 40px); opacity: 0; } }
+@keyframes flow { to { stroke-dashoffset: -68; } }
+@keyframes seep { from { transform: translateY(0); opacity: 0; } 20% { opacity: 1; } 85% { opacity: 1; } to { transform: translateY(110px); opacity: 0; } }
+@keyframes ripple { from { transform: scale(0.5); opacity: 1; } to { transform: scale(1.4); opacity: 0; } }
+@keyframes drift { from { transform: translateX(-12px); } to { transform: translateX(12px); } }
+
+/* ---------- Quiz ---------- */
+.check {
+  max-width: var(--tl-width-text);
+  margin: 0 auto;
+  padding: var(--tl-space-9) var(--tl-space-5) var(--tl-space-8);
+}
+.check:focus { outline: none; }
+.quiz-list { display: grid; gap: var(--tl-space-6); }
+.quiz-card { padding-bottom: var(--tl-space-6); }
+.quiz-num { display: block; font-family: var(--tl-font-body); font-size: var(--tl-text-sm); font-weight: var(--tl-weight-semibold); color: var(--tl-text-muted); margin-bottom: var(--tl-space-2); }
+.tl-quiz__feedback:focus { outline: none; }
+.tl-quiz__feedback[hidden], .lesson .tl-btn[hidden] { display: none; }
+
+.lesson-footer {
+  border-top: var(--tl-border-hairline) solid var(--tl-border);
+  padding: var(--tl-space-6) var(--tl-space-5);
+  text-align: center;
+}
+.lesson-footer p { margin: 0; }
+
+/* ---------- Phones and narrow tablets: scene on top, cards scroll over it ---------- */
+@media (max-width: 899px) {
+  .intro { padding-top: var(--tl-space-7); padding-bottom: var(--tl-space-6); }
+  .story { display: block; }
+  .story__scene {
+    z-index: 0;
+    background: var(--tl-bg);
+  }
+  .scene { height: 62%; border-bottom: var(--tl-border-hairline) solid var(--tl-border); }
+  .scene-caption { display: none; }
+  .stage-nav { top: var(--tl-space-3); left: var(--tl-space-3); right: var(--tl-space-3); }
+  .stage-nav ol { gap: var(--tl-space-1); justify-content: center; }
+  .story__steps {
+    position: relative;
+    z-index: 1;
+    margin-top: -100vh;
+    margin-top: -100svh;
+    padding: 65svh var(--tl-space-4) var(--tl-story-gap);
+    pointer-events: none;
+  }
+  .story-step { pointer-events: none; }
+  .step-card { pointer-events: auto; margin: 0 auto; padding: var(--tl-space-5); }
+  .step-card .tl-card__title { font-size: var(--tl-text-lg); }
+  .check { padding-top: var(--tl-space-8); }
+  .quiz-card { padding: var(--tl-space-5) var(--tl-space-4); }
+  .lesson .tl-option { grid-template-columns: 2rem 1fr; }
+  .lesson .tl-option__status:not(:empty) { grid-column: 2; }
+}
+
+@media (max-width: 380px) {
+  .stage-nav a { width: 40px; height: 44px; }
+}
