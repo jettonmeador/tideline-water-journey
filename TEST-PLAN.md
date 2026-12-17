@@ -93,7 +93,8 @@ The check only sees the page as it loads. Answered quiz states use the brand's o
 
 ### Open questions for the studio
 
-- [ ] The accessibility statement has no contact address yet. Add one (email or form) before sharing widely.
+- [x] Accessibility problems are reported on the repo’s GitHub Issues page (linked from the accessibility statement). This is a sample lesson, so there’s no email address. Issues are switched on for the repo.
+- [ ] Check the Issues link from the live site, signed out of GitHub.
 - [ ] Neither brand kit has written footer rules. The footer follows the style guide's footer pattern plus this brief.
 
 ## How to re-run

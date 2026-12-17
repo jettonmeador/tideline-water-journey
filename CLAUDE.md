@@ -81,6 +81,7 @@ Copied from the brand kit (`tokens.css`, `components.css`, `scripts/check.cjs` a
 | `about.html` | Accessibility statement and font credits |
 | `scripts/build.cjs` | Rebuilds the teacher guide's scenes and `assets/share.png` from the lesson's SVG and `STAGES` |
 | `TEST-PLAN.md` | What's been tested and what hasn't. Update it when you test something |
+| `MILESTONE-3-REPORT.md` | Summary of the milestone 3 handoff |
 | `fonts/` | Self-hosted Fraunces and Inter (woff2, Latin and Latin Extended) with `fonts.css` and the OFL licences. Used instead of the Google Fonts snippet |
 
 How the scene works: each stage in `STAGES` (story.js) lists a `frame` box that must stay fully in view, the droplet's end point and the curved `path` it travels from the stage before. A stage begins once about a third of its card is on screen. Stage buttons sit above the picture and the description below it, so nothing covers the scene.
