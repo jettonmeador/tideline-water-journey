@@ -12,10 +12,28 @@ Open `index.html` in a browser. No build step and no libraries.
 - Quiz: Correct / Not quite with a reason, a "Review this stage" link on wrong answers, and a score summary.
 - Fonts (Fraunces and Inter) are hosted in `fonts/`, under the SIL Open Font License. The page makes no outside requests.
 
-## Check
+## Pages
+
+- `index.html`: the lesson
+- `teacher.html`: printable teacher guide with all 7 scenes, key terms, quiz answers and the standard (NGSS MS-ESS2-4)
+- `about.html`: accessibility statement and font credits
+
+All pages are set to `noindex`. The lesson has share tags and `assets/share.png` for link previews.
+
+## Build and check
+
+After changing the scene, rebuild the teacher guide's scenes and the share image:
 
 ```bash
-node scripts/check.cjs index.html
+node scripts/build.cjs
 ```
+
+Then run the brand check:
+
+```bash
+node scripts/check.cjs index.html teacher.html about.html
+```
+
+What was tested, and what still needs testing: `TEST-PLAN.md`.
 
 Follows the brand rules in `CLAUDE.md`.

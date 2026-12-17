@@ -135,12 +135,18 @@
   --tl-duration-base: 200ms;
   --tl-duration-fade: 400ms;  /* Gentle opacity fades. Kept under reduced motion: a fade is the calm alternative to movement */
   --tl-duration-scene: 1300ms; /* Illustration moves (camera pans, drifting shapes) and chart lines drawing themselves. Off under reduced motion */
+  --tl-duration-loop: 3s;     /* One cycle of a gentle looping animation (rising vapor, seeping water). Only run loops inside prefers-reduced-motion: no-preference */
   --tl-ease: cubic-bezier(0.2, 0, 0, 1);
 
   /* ---------- Layout ---------- */
   --tl-width-content: 72rem; /* 1152px max page width */
   --tl-width-text: 42rem;    /* Long-form reading column */
   --tl-story-gap: 50vh;      /* Space between text cards in a scroll story: about half a screen */
+  --tl-story-card-width: 30rem;      /* Max width of a text card in a scroll story */
+  --tl-story-scene-phone: 46svh;     /* Height of the sticky scene on phones, leaving room for cards below */
+
+  /* ---------- Sizing ---------- */
+  --tl-tap-target: 44px;             /* Minimum height and width of anything you tap (WCAG 2.2) */
 }
 
 @media (prefers-reduced-motion: reduce) {

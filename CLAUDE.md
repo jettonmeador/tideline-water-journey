@@ -76,8 +76,17 @@ Copied from the brand kit (`tokens.css`, `components.css`, `scripts/check.cjs` a
 | `index.html` | The lesson: intro, 7-stage scroll story with one inline SVG scene, 3-question quiz |
 | `story.css` | Page styles. Tokens only |
 | `story.js` | Scene changes on scroll, camera framing, droplet routes, stage buttons, quiz feedback and summary. No libraries |
+| `site.css` | Shared parts for every page: skip link, page shell, studio footer |
+| `teacher.html`, `teacher.css` | Printable teacher guide. Its 7 scenes are generated: don't edit between the `scenes:start` and `scenes:end` markers |
+| `about.html` | Accessibility statement and font credits |
+| `scripts/build.cjs` | Rebuilds the teacher guide's scenes and `assets/share.png` from the lesson's SVG and `STAGES` |
+| `TEST-PLAN.md` | What's been tested and what hasn't. Update it when you test something |
 | `fonts/` | Self-hosted Fraunces and Inter (woff2, Latin and Latin Extended) with `fonts.css` and the OFL licences. Used instead of the Google Fonts snippet |
 
 How the scene works: each stage in `STAGES` (story.js) lists a `frame` box that must stay fully in view, the droplet's end point and the curved `path` it travels from the stage before. A stage begins once about a third of its card is on screen. Stage buttons sit above the picture and the description below it, so nothing covers the scene.
 
-Check with `node scripts/check.cjs index.html`.
+Project tokens added to `tokens.css` (also added to the tideline-brand-kit in its naming): `--tl-tap-target`, `--tl-story-card-width`, `--tl-story-scene-phone`, `--tl-duration-loop`.
+
+Every page has the studio footer (made by, illustrations drawn in code, teacher guide, accessibility statement, font credits, last-updated date) and `noindex`. Update the last-updated date in all 3 footers, the accessibility statement and the teacher guide's print credit when you change the lesson.
+
+After changing the scene, run `node scripts/build.cjs`. Check with `node scripts/check.cjs index.html teacher.html about.html`.

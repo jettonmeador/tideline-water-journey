@@ -13,30 +13,6 @@
 .lesson .tl-btn { font-size: var(--tl-text-reading); }
 .lesson .tl-quiz__question { font-size: var(--tl-text-lg); }
 
-.visually-hidden {
-  position: absolute !important;
-  width: 1px; height: 1px;
-  margin: -1px; padding: 0;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
-  border: 0;
-}
-
-.skip-link {
-  position: absolute;
-  left: var(--tl-space-4);
-  top: var(--tl-space-2);
-  z-index: 20;
-  padding: var(--tl-space-3) var(--tl-space-4);
-  background: var(--tl-action);
-  color: var(--tl-text-on-brand);
-  font-weight: var(--tl-weight-medium);
-  border-radius: var(--tl-radius-sm);
-  transform: translateY(-200%);
-}
-.skip-link:focus { transform: none; }
-
 /* ---------- Intro ---------- */
 .intro {
   max-width: var(--tl-width-content);
@@ -138,8 +114,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 44px;
+  width: var(--tl-tap-target);
+  height: var(--tl-tap-target);
   border-radius: var(--tl-radius-round);
   border: var(--tl-border-hairline) solid var(--tl-border-control);
   background: var(--tl-bg-raised);
@@ -164,7 +140,7 @@
 .story-step { padding: calc(var(--tl-story-gap) / 4) 0; }
 .story-step:focus { outline: none; }
 .story-step:focus-visible .step-card { outline: var(--tl-focus-width) solid var(--tl-focus); outline-offset: var(--tl-focus-offset); }
-.step-card { max-width: 30rem; }
+.step-card { max-width: var(--tl-story-card-width); }
 .step-card .tl-card__title { font-size: var(--tl-text-xl); font-weight: var(--tl-weight-regular); }
 .step-card p { margin: 0; line-height: var(--tl-leading-normal); }
 .term {
@@ -181,7 +157,7 @@
 .scene-desc { display: none; }
 .scene-desc summary {
   display: list-item;
-  min-height: 44px;
+  min-height: var(--tl-tap-target);
   padding: var(--tl-space-3) 0 0;
   color: var(--tl-action);
   font-weight: var(--tl-weight-medium);
@@ -195,19 +171,19 @@
 
 /* ---------- Looping motion, only when motion is welcome ---------- */
 @media (prefers-reduced-motion: no-preference) {
-  .wisp { animation: rise 3.2s var(--tl-ease) infinite; }
-  .wisp--2 { animation-delay: -1.1s; }
-  .wisp--3 { animation-delay: -2.1s; }
-  .bead { animation: gather 2.8s var(--tl-ease) infinite; }
-  .drop-line { animation: fall 1.4s linear infinite; }
-  .drop-line--2 { animation-delay: -0.5s; }
-  .drop-line--3 { animation-delay: -0.95s; }
-  .river-flow { animation: flow 2.4s linear infinite; }
-  .seep { animation: seep 3s var(--tl-ease) infinite; }
-  .seep--2 { animation-delay: -1s; }
-  .seep--3 { animation-delay: -2s; }
-  .ring { transform-box: fill-box; transform-origin: center; animation: ripple 3.6s var(--tl-ease) infinite; }
-  .waves { animation: drift 9s ease-in-out infinite alternate; }
+  .wisp { animation: rise var(--tl-duration-loop) var(--tl-ease) infinite; }
+  .wisp--2 { animation-delay: calc(var(--tl-duration-loop) / -3); }
+  .wisp--3 { animation-delay: calc(var(--tl-duration-loop) / -1.5); }
+  .bead { animation: gather var(--tl-duration-loop) var(--tl-ease) infinite; }
+  .drop-line { animation: fall calc(var(--tl-duration-loop) / 2) linear infinite; }
+  .drop-line--2 { animation-delay: calc(var(--tl-duration-loop) / -6); }
+  .drop-line--3 { animation-delay: calc(var(--tl-duration-loop) / -3); }
+  .river-flow { animation: flow var(--tl-duration-loop) linear infinite; }
+  .seep { animation: seep var(--tl-duration-loop) var(--tl-ease) infinite; }
+  .seep--2 { animation-delay: calc(var(--tl-duration-loop) / -3); }
+  .seep--3 { animation-delay: calc(var(--tl-duration-loop) / -1.5); }
+  .ring { transform-box: fill-box; transform-origin: center; animation: ripple calc(var(--tl-duration-loop) * 1.2) var(--tl-ease) infinite; }
+  .waves { animation: drift calc(var(--tl-duration-loop) * 3) ease-in-out infinite alternate; }
   html { scroll-behavior: smooth; }
 }
 @keyframes rise { from { transform: translateY(30px); opacity: 0; } 40% { opacity: 1; } to { transform: translateY(-70px); opacity: 0; } }
@@ -229,25 +205,18 @@
 .quiz-card { padding-bottom: var(--tl-space-6); }
 .quiz-num { display: block; font-family: var(--tl-font-body); font-size: var(--tl-text-sm); font-weight: var(--tl-weight-semibold); color: var(--tl-text-muted); margin-bottom: var(--tl-space-2); }
 .tl-quiz__feedback:focus { outline: none; }
-.review-link { display: inline-flex; align-items: center; min-height: 44px; margin-top: var(--tl-space-1); font-weight: var(--tl-weight-medium); color: var(--tl-link); text-underline-offset: 3px; }
+.review-link { display: inline-flex; align-items: center; min-height: var(--tl-tap-target); margin-top: var(--tl-space-1); font-weight: var(--tl-weight-medium); color: var(--tl-link); text-underline-offset: 3px; }
 .review-link:hover { color: var(--tl-link-hover); }
 .quiz-summary { margin-top: var(--tl-space-6); }
 .quiz-summary:focus { outline: none; }
 .quiz-summary p { margin: 0 0 var(--tl-space-5); }
 .tl-quiz__feedback[hidden], .lesson .tl-btn[hidden] { display: none; }
 
-.lesson-footer {
-  border-top: var(--tl-border-hairline) solid var(--tl-border);
-  padding: var(--tl-space-6) var(--tl-space-5);
-  text-align: center;
-}
-.lesson-footer p { margin: 0; }
-
 /* ---------- Phones and narrow tablets: scene on top, cards scroll over it ---------- */
 @media (max-width: 899px) {
   .intro { padding-top: var(--tl-space-7); padding-bottom: var(--tl-space-6); }
   .story { display: block; }
-  .scene-frame { flex: none; height: 46vh; height: 46svh; border-bottom: var(--tl-border-hairline) solid var(--tl-border); }
+  .scene-frame { flex: none; height: var(--tl-story-scene-phone); border-bottom: var(--tl-border-hairline) solid var(--tl-border); }
   .scene-caption { display: none; }
   .stage-nav { padding: var(--tl-space-2) var(--tl-space-3); }
   .stage-nav ol { justify-content: center; }
@@ -257,7 +226,7 @@
     z-index: 1;
     margin-top: -100vh;
     margin-top: -100svh;
-    padding: calc(46svh + var(--tl-space-8) + var(--tl-space-4)) var(--tl-space-4) var(--tl-story-gap);
+    padding: calc(var(--tl-story-scene-phone) + var(--tl-space-8) + var(--tl-space-4)) var(--tl-space-4) var(--tl-story-gap);
     pointer-events: none;
   }
   /* Cards scroll over the picture here, so keep half a screen between them:
@@ -272,5 +241,5 @@
 }
 
 @media (max-width: 380px) {
-  .stage-nav a { width: 40px; height: 44px; }
+  .stage-nav a { width: calc(var(--tl-tap-target) - var(--tl-space-1)); }
 }
