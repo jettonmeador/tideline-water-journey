@@ -8,6 +8,9 @@ Open `index.html` in a browser. No build step and no libraries.
 - Phones: the scene sits at the top and text cards scroll over it.
 - Keyboard: numbered stage buttons jump to any stage. A skip link goes straight to the quiz.
 - Reduced motion: the scene holds still and swaps with a short fade.
+- Phones: a "Describe this scene" toggle in each card. Desktop shows the description under the picture.
+- Quiz: Correct / Not quite with a reason, a "Review this stage" link on wrong answers, and a score summary.
+- Fonts (Fraunces and Inter) are hosted in `fonts/`, under the SIL Open Font License. The page makes no outside requests.
 
 ## Check
 

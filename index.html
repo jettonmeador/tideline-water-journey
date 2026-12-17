@@ -6,9 +6,7 @@
 <title>The journey of a water droplet · Tideline Learning Studio</title>
 <meta name="description" content="A grade 6 science scroll story: follow one droplet through evaporation, condensation, precipitation, runoff, groundwater and collection, then check your understanding.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="components.css">
 <link rel="stylesheet" href="story.css">
@@ -52,6 +50,7 @@
         </ol>
       </nav>
 
+      <div class="scene-frame">
       <svg class="scene" viewBox="0 0 1000 700" preserveAspectRatio="xMidYMid slice" role="img" aria-labelledby="scene-caption" focusable="false">
         <g class="camera">
           <!-- Sky (drawn far past the edges so the camera never runs out of world) -->
@@ -83,7 +82,7 @@
           </g>
 
           <!-- River from the snowy peak down to the sea -->
-          <path class="river" d="M768 242C745 285 760 300 720 335S640 380 625 420S530 455 448 471" fill="none" stroke="#0F766E" stroke-width="12" stroke-linecap="round"/>
+          <path class="scene-part river" data-on="5 6 7" pathLength="1" d="M768 242C745 285 760 300 720 335S640 380 625 420S530 455 448 471" fill="none" stroke="#0F766E" stroke-width="12" stroke-linecap="round"/>
           <path class="scene-part river-flow" data-on="5" d="M768 242C745 285 760 300 720 335S640 380 625 420S530 455 448 471" fill="none" stroke="#FAF8F3" stroke-width="3" stroke-linecap="round" stroke-dasharray="10 24"/>
 
           <!-- Vapor rising off the ocean (stage 2) -->
@@ -151,70 +150,96 @@
           </g>
         </g>
       </svg>
-      <p class="scene-caption" id="scene-caption">The droplet floats in the ocean, under a warm sun, with a snowy mountain and a river nearby.</p>
+      </div>
+      <p class="scene-caption" id="scene-caption">The whole world of our story: the ocean and its waves on the left, a warm sun in the sky, and a snowy mountain on the right. The droplet floats in the ocean.</p>
     </div>
 
     <div class="story__steps">
-      <article class="story-step" id="stage-1" data-stage="1" tabindex="-1" aria-labelledby="stage-1-h"
-        data-caption="The droplet floats in the ocean, under a warm sun, with a snowy mountain and a river nearby.">
+      <article class="story-step" id="stage-1" data-stage="1" tabindex="-1" aria-labelledby="stage-1-h">
         <div class="tl-card tl-card--accent step-card">
           <span class="tl-label">Stage 1 of 7</span>
           <h3 id="stage-1-h" class="tl-card__title">It starts in the ocean</h3>
           <p>Meet one tiny droplet of water. Right now it’s floating in the ocean with trillions of others. Soon it will travel through the sky, over a mountain and under the ground. This trip never ends. It’s called the <strong class="term">water cycle</strong>, and Earth’s water has been making it for billions of years.</p>
+          <details class="scene-desc">
+            <summary>Describe this scene</summary>
+            <p>The whole world of our story: the ocean and its waves on the left, a warm sun in the sky, and a snowy mountain on the right. The droplet floats in the ocean.</p>
+          </details>
         </div>
       </article>
 
-      <article class="story-step" id="stage-2" data-stage="2" tabindex="-1" aria-labelledby="stage-2-h"
-        data-caption="The sun shines on the ocean. Wavy lines of water vapor rise into the air, and the droplet rises with them.">
+      <article class="story-step" id="stage-2" data-stage="2" tabindex="-1" aria-labelledby="stage-2-h">
         <div class="tl-card tl-card--accent step-card">
           <span class="tl-label">Stage 2 of 7</span>
           <h3 id="stage-2-h" class="tl-card__title">The sun warms the water</h3>
           <p>The sun shines on the ocean and warms the water at the top. When our droplet gets warm enough, it turns from a liquid into an invisible gas called water vapor and floats up into the air. This change is called <strong class="term">evaporation</strong>. It’s why a puddle dries up on a sunny day.</p>
+          <aside class="tl-callout tl-callout--tip step-callout" aria-label="Did you know?">
+            <span class="tl-callout__title">Did you know?</span>
+            <p>Plants send water vapor into the air too. They pull water up through their roots and let it out through tiny holes in their leaves. This is called <em>transpiration</em>.</p>
+          </aside>
+          <details class="scene-desc">
+            <summary>Describe this scene</summary>
+            <p>The sun shines on the ocean. Wavy lines of water vapor rise into the air, and the droplet rises with them.</p>
+          </details>
         </div>
       </article>
 
-      <article class="story-step" id="stage-3" data-stage="3" tabindex="-1" aria-labelledby="stage-3-h"
-        data-caption="High above the mountain, tiny droplets gather together and a white cloud forms around our droplet.">
+      <article class="story-step" id="stage-3" data-stage="3" tabindex="-1" aria-labelledby="stage-3-h">
         <div class="tl-card tl-card--accent step-card">
           <span class="tl-label">Stage 3 of 7</span>
           <h3 id="stage-3-h" class="tl-card__title">A cloud forms</h3>
           <p>High in the sky, the air is colder. As the water vapor cools, it turns back into tiny drops of liquid. This change is called <strong class="term">condensation</strong>. Our droplet joins billions of others, each one clinging to a speck of dust, and together they make a cloud. It’s the same reason a cold glass gets wet on the outside.</p>
+          <details class="scene-desc">
+            <summary>Describe this scene</summary>
+            <p>High above the mountain, tiny droplets gather together and a white cloud forms around our droplet.</p>
+          </details>
         </div>
       </article>
 
-      <article class="story-step" id="stage-4" data-stage="4" tabindex="-1" aria-labelledby="stage-4-h"
-        data-caption="Rain falls from the cloud onto the side of the mountain, and the droplet falls with it.">
+      <article class="story-step" id="stage-4" data-stage="4" tabindex="-1" aria-labelledby="stage-4-h">
         <div class="tl-card tl-card--accent step-card">
           <span class="tl-label">Stage 4 of 7</span>
           <h3 id="stage-4-h" class="tl-card__title">Rain on the mountain</h3>
           <p>Inside the cloud, droplets bump together and grow. When they get too heavy to float, they fall. Water that falls from clouds as rain, snow, sleet or hail is called <strong class="term">precipitation</strong>. Our droplet falls as rain and lands high on a mountain.</p>
+          <details class="scene-desc">
+            <summary>Describe this scene</summary>
+            <p>Rain falls from the cloud onto the side of the mountain, and the droplet falls with it.</p>
+          </details>
         </div>
       </article>
 
-      <article class="story-step" id="stage-5" data-stage="5" tabindex="-1" aria-labelledby="stage-5-h"
-        data-caption="The droplet flows down a winding river from the mountain toward the sea.">
+      <article class="story-step" id="stage-5" data-stage="5" tabindex="-1" aria-labelledby="stage-5-h">
         <div class="tl-card tl-card--accent step-card">
           <span class="tl-label">Stage 5 of 7</span>
           <h3 id="stage-5-h" class="tl-card__title">Flowing downhill</h3>
           <p>Gravity pulls water downhill. Our droplet trickles over rocks, joins a stream, then flows into a river. Water that moves over the surface of the land is called <strong class="term">runoff</strong>. Rivers carry runoff back toward the ocean, picking up soil and tiny bits of rock along the way.</p>
+          <details class="scene-desc">
+            <summary>Describe this scene</summary>
+            <p>A river appears on the mountain as the droplet flows down it, winding toward the sea.</p>
+          </details>
         </div>
       </article>
 
-      <article class="story-step" id="stage-6" data-stage="6" tabindex="-1" aria-labelledby="stage-6-h"
-        data-caption="Below the river, water soaks down through the soil into a layer of groundwater that slowly flows toward the sea.">
+      <article class="story-step" id="stage-6" data-stage="6" tabindex="-1" aria-labelledby="stage-6-h">
         <div class="tl-card tl-card--accent step-card">
           <span class="tl-label">Stage 6 of 7</span>
           <h3 id="stage-6-h" class="tl-card__title">Soaking underground</h3>
           <p>Some of the water doesn’t stay on top. Our droplet soaks into the soil and trickles down through tiny spaces in sand and rock. Water stored under the ground is called <strong class="term">groundwater</strong>. It moves very slowly, sometimes for thousands of years. Many people pump groundwater up from wells to drink.</p>
+          <details class="scene-desc">
+            <summary>Describe this scene</summary>
+            <p>Below the river, water soaks down through the soil into a layer of groundwater that slowly flows toward the sea.</p>
+          </details>
         </div>
       </article>
 
-      <article class="story-step" id="stage-7" data-stage="7" tabindex="-1" aria-labelledby="stage-7-h"
-        data-caption="The droplet is back in the ocean. Arrows show the whole loop: up from the ocean, into a cloud, down as rain and back to the sea.">
+      <article class="story-step" id="stage-7" data-stage="7" tabindex="-1" aria-labelledby="stage-7-h">
         <div class="tl-card tl-card--accent step-card">
           <span class="tl-label">Stage 7 of 7</span>
           <h3 id="stage-7-h" class="tl-card__title">Back to the ocean</h3>
           <p>The groundwater slowly seeps into the sea, and our droplet is home again. Water gathering in oceans, lakes and under the ground is called <strong class="term">collection</strong>. Most of Earth’s water is collected in the ocean. Soon the sun will warm the water again, and the journey starts over. That’s why we call it a cycle.</p>
+          <details class="scene-desc">
+            <summary>Describe this scene</summary>
+            <p>The droplet is back in the ocean. Arrows show the whole loop: up from the ocean, into a cloud, down as rain and back to the sea.</p>
+          </details>
         </div>
       </article>
     </div>
@@ -226,7 +251,7 @@
     <p class="tl-lead">3 questions about the droplet’s journey. Choose an answer, then select Check answer.</p>
 
     <div class="quiz-list">
-      <form class="tl-quiz tl-card quiz-card" action="#" data-correct="b"
+      <form class="tl-quiz tl-card quiz-card" action="#" data-correct="b" data-review="2" data-review-name="The sun warms the water"
         data-reason="The sun’s heat gives water at the surface enough energy to turn into water vapor, and that change is called evaporation.">
         <fieldset class="tl-quiz__fieldset">
           <legend class="tl-quiz__question"><span class="quiz-num">Question 1 of 3.</span> What makes water from the ocean rise into the air?</legend>
@@ -238,7 +263,7 @@
         <div class="tl-quiz__actions"><button class="tl-btn tl-btn--primary" type="submit">Check answer</button></div>
       </form>
 
-      <form class="tl-quiz tl-card quiz-card" action="#" data-correct="a"
+      <form class="tl-quiz tl-card quiz-card" action="#" data-correct="a" data-review="3" data-review-name="A cloud forms"
         data-reason="When water vapor rises into colder air, it condenses into tiny drops of liquid, and billions of them together make a cloud.">
         <fieldset class="tl-quiz__fieldset">
           <legend class="tl-quiz__question"><span class="quiz-num">Question 2 of 3.</span> How does a cloud form?</legend>
@@ -250,7 +275,7 @@
         <div class="tl-quiz__actions"><button class="tl-btn tl-btn--primary" type="submit">Check answer</button></div>
       </form>
 
-      <form class="tl-quiz tl-card quiz-card" action="#" data-correct="c"
+      <form class="tl-quiz tl-card quiz-card" action="#" data-correct="c" data-review="6" data-review-name="Soaking underground"
         data-reason="Water that soaks into the soil and is stored underground is groundwater, while runoff is water that flows over the surface.">
         <fieldset class="tl-quiz__fieldset">
           <legend class="tl-quiz__question"><span class="quiz-num">Question 3 of 3.</span> Rain soaks into the ground on a hill and is stored deep underground. What is that water called?</legend>
@@ -261,6 +286,14 @@
         <p class="tl-quiz__feedback" role="status" tabindex="-1" hidden></p>
         <div class="tl-quiz__actions"><button class="tl-btn tl-btn--primary" type="submit">Check answer</button></div>
       </form>
+    </div>
+
+    <div class="quiz-summary-live" aria-live="polite">
+    <div class="quiz-summary tl-card tl-card--accent" tabindex="-1" hidden>
+      <h3 class="tl-card__title" id="summary-h">You got <span class="quiz-score">0</span> of 3 correct</h3>
+      <p class="quiz-summary__note"></p>
+      <div class="tl-btn-group"><button class="tl-btn tl-btn--secondary quiz-restart" type="button">Start the quiz again</button></div>
+    </div>
     </div>
   </section>
 </main>

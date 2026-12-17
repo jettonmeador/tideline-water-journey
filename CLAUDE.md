@@ -75,6 +75,9 @@ Copied from the brand kit (`tokens.css`, `components.css`, `scripts/check.cjs` a
 | --- | --- |
 | `index.html` | The lesson: intro, 7-stage scroll story with one inline SVG scene, 3-question quiz |
 | `story.css` | Page styles. Tokens only |
-| `story.js` | Scene changes on scroll, stage buttons, quiz feedback. No libraries |
+| `story.js` | Scene changes on scroll, camera framing, droplet routes, stage buttons, quiz feedback and summary. No libraries |
+| `fonts/` | Self-hosted Fraunces and Inter (woff2, Latin and Latin Extended) with `fonts.css` and the OFL licences. Used instead of the Google Fonts snippet |
+
+How the scene works: each stage in `STAGES` (story.js) lists a `frame` box that must stay fully in view, the droplet's end point and the curved `path` it travels from the stage before. A stage begins once about a third of its card is on screen. Stage buttons sit above the picture and the description below it, so nothing covers the scene.
 
 Check with `node scripts/check.cjs index.html`.

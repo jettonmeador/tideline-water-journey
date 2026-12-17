@@ -60,10 +60,23 @@
   top: 0;
   height: 100vh;
   height: 100svh;
+  display: flex;
+  flex-direction: column;
+  background: var(--tl-bg);
+}
+
+/* The picture gets its own frame. Stage buttons sit above it and the scene
+   description below it, so neither ever covers the scene. */
+.scene-frame {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
   overflow: hidden;
   background: var(--tl-color-teal-tint);
 }
 .scene {
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
   height: 100%;
@@ -71,9 +84,10 @@
 }
 .scene.is-swapping { opacity: 0; }
 
-/* Camera and droplet moves. --tl-duration-scene is 0ms under reduced motion,
-   so the scene holds still and story.js swaps it with a fade instead. */
-.camera, .droplet {
+/* Camera moves. --tl-duration-scene is 0ms under reduced motion, so the scene
+   holds still and story.js swaps it with a fade instead. The droplet's curved
+   path is animated by story.js with the same duration and easing. */
+.camera {
   transform-origin: 0 0;
   transition: transform var(--tl-duration-scene) var(--tl-ease);
 }
@@ -85,17 +99,21 @@
 }
 .scene-part.is-on { opacity: 1; }
 
+/* The river draws itself downhill as the droplet travels it */
+.river {
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 1;
+  transition: opacity var(--tl-duration-fade) var(--tl-ease), stroke-dashoffset var(--tl-duration-scene) var(--tl-ease);
+}
+.river.is-on { stroke-dashoffset: 0; }
+
 .scene-caption {
-  position: absolute;
-  left: var(--tl-space-5);
-  right: var(--tl-space-5);
-  bottom: var(--tl-space-5);
-  max-width: var(--tl-measure);
+  flex: none;
+  min-height: calc(3 * var(--tl-leading-snug) * 1em + 2 * var(--tl-space-4));
   margin: 0;
-  padding: var(--tl-space-3) var(--tl-space-4);
+  padding: var(--tl-space-4) var(--tl-space-5);
   background: var(--tl-bg-raised);
-  border: var(--tl-border-hairline) solid var(--tl-border);
-  border-radius: var(--tl-radius-sm);
+  border-top: var(--tl-border-hairline) solid var(--tl-border);
   font-size: var(--tl-text-reading);
   line-height: var(--tl-leading-snug);
   color: var(--tl-text);
@@ -103,11 +121,10 @@
 
 /* Stage buttons */
 .stage-nav {
-  position: absolute;
-  top: var(--tl-space-4);
-  left: var(--tl-space-4);
-  right: var(--tl-space-4);
-  z-index: 2;
+  flex: none;
+  padding: var(--tl-space-3) var(--tl-space-4);
+  background: var(--tl-bg);
+  border-bottom: var(--tl-border-hairline) solid var(--tl-border);
 }
 .stage-nav ol {
   display: flex;
@@ -141,9 +158,10 @@
 }
 .stage-nav a:focus-visible { outline: var(--tl-focus-width) solid var(--tl-focus); outline-offset: var(--tl-border-thick); }
 
-/* Text cards */
+/* Text cards: about a quarter screen of empty space between cards, so each
+   stage takes a little over half a screen of scrolling */
 .story__steps { padding: calc(var(--tl-story-gap) / 2) var(--tl-space-6) var(--tl-story-gap); }
-.story-step { padding: calc(var(--tl-story-gap) / 2) 0; }
+.story-step { padding: calc(var(--tl-story-gap) / 4) 0; }
 .story-step:focus { outline: none; }
 .story-step:focus-visible .step-card { outline: var(--tl-focus-width) solid var(--tl-focus); outline-offset: var(--tl-focus-offset); }
 .step-card { max-width: 30rem; }
@@ -156,6 +174,24 @@
   text-decoration-thickness: var(--tl-border-accent);
   text-underline-offset: var(--tl-space-1);
 }
+.step-callout { margin-top: var(--tl-space-5); }
+.step-callout p { line-height: var(--tl-leading-snug); }
+
+/* Describe this scene: phones only (desktop shows the description under the picture) */
+.scene-desc { display: none; }
+.scene-desc summary {
+  display: list-item;
+  min-height: 44px;
+  padding: var(--tl-space-3) 0 0;
+  color: var(--tl-action);
+  font-weight: var(--tl-weight-medium);
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+}
+.scene-desc summary:hover { color: var(--tl-action-hover); }
+.scene-desc p { margin-top: var(--tl-space-2); padding-left: var(--tl-space-4); border-left: var(--tl-border-thick) solid var(--tl-border); color: var(--tl-text); }
 
 /* ---------- Looping motion, only when motion is welcome ---------- */
 @media (prefers-reduced-motion: no-preference) {
@@ -193,6 +229,11 @@
 .quiz-card { padding-bottom: var(--tl-space-6); }
 .quiz-num { display: block; font-family: var(--tl-font-body); font-size: var(--tl-text-sm); font-weight: var(--tl-weight-semibold); color: var(--tl-text-muted); margin-bottom: var(--tl-space-2); }
 .tl-quiz__feedback:focus { outline: none; }
+.review-link { display: inline-flex; align-items: center; min-height: 44px; margin-top: var(--tl-space-1); font-weight: var(--tl-weight-medium); color: var(--tl-link); text-underline-offset: 3px; }
+.review-link:hover { color: var(--tl-link-hover); }
+.quiz-summary { margin-top: var(--tl-space-6); }
+.quiz-summary:focus { outline: none; }
+.quiz-summary p { margin: 0 0 var(--tl-space-5); }
 .tl-quiz__feedback[hidden], .lesson .tl-btn[hidden] { display: none; }
 
 .lesson-footer {
@@ -206,23 +247,22 @@
 @media (max-width: 899px) {
   .intro { padding-top: var(--tl-space-7); padding-bottom: var(--tl-space-6); }
   .story { display: block; }
-  .story__scene {
-    z-index: 0;
-    background: var(--tl-bg);
-  }
-  .scene { height: 62%; border-bottom: var(--tl-border-hairline) solid var(--tl-border); }
+  .scene-frame { flex: none; height: 46vh; height: 46svh; border-bottom: var(--tl-border-hairline) solid var(--tl-border); }
   .scene-caption { display: none; }
-  .stage-nav { top: var(--tl-space-3); left: var(--tl-space-3); right: var(--tl-space-3); }
-  .stage-nav ol { gap: var(--tl-space-1); justify-content: center; }
+  .stage-nav { padding: var(--tl-space-2) var(--tl-space-3); }
+  .stage-nav ol { justify-content: center; }
+  .scene-desc { display: block; margin-top: var(--tl-space-3); }
   .story__steps {
     position: relative;
     z-index: 1;
     margin-top: -100vh;
     margin-top: -100svh;
-    padding: 65svh var(--tl-space-4) var(--tl-story-gap);
+    padding: calc(46svh + var(--tl-space-8) + var(--tl-space-4)) var(--tl-space-4) var(--tl-story-gap);
     pointer-events: none;
   }
-  .story-step { pointer-events: none; }
+  /* Cards scroll over the picture here, so keep half a screen between them:
+     the previous card is gone before you read the next one */
+  .story-step { pointer-events: none; padding: calc(var(--tl-story-gap) / 2 + var(--tl-space-5)) 0; }
   .step-card { pointer-events: auto; margin: 0 auto; padding: var(--tl-space-5); }
   .step-card .tl-card__title { font-size: var(--tl-text-lg); }
   .check { padding-top: var(--tl-space-8); }
